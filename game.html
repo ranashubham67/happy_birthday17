@@ -1,0 +1,178 @@
+<!-- Your previous HTML content ends here -->
+
+<!-- Love Contract Game Section -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Love Contract Game 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(120deg, #ccefff, #e0f7fa, #f0faff);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      padding: 35px 30px;
+      border-radius: 25px;
+      box-shadow: 0 8px 30px rgba(0, 153, 255, 0.2);
+      max-width: 450px;
+      text-align: center;
+      z-index: 10;
+    }
+    h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 24px;
+      color: #0077cc;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+    }
+    .yes-btn {
+      background-color: #0077cc;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0, 153, 255, 0.3);
+    }
+    .no-btn {
+      background-color: #e0f7fa;
+      color: #0077cc;
+      border: 2px solid #0077cc;
+    }
+    .yes-btn:hover {
+      background-color: #005fa3;
+    }
+    .no-btn:hover {
+      background-color: #d0eff9;
+    }
+    .final-msg {
+      font-size: 22px;
+      color: #005fa3;
+      margin-top: 30px;
+      font-family: 'Pacifico', cursive;
+    }
+    .think-again {
+      color: #d9534f;
+      font-weight: bold;
+      margin: 15px 0;
+      font-size: 18px;
+      display: none;
+    }
+    /* Floating Hearts */
+    .heart {
+      width: 30px;
+      height: 30px;
+      position: absolute;
+      animation: float 6s infinite;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Blue_Heart_Emoji.png/600px-Blue_Heart_Emoji.png') no-repeat center;
+      background-size: contain;
+      z-index: 1;
+    }
+    @keyframes float {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Blue Hearts -->
+  <script>
+    for (let i = 0; i < 20; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      heart.style.opacity = Math.random();
+      heart.style.top = 100 + Math.random() * 500 + 'px';
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <!-- Game Card -->
+  <div class="card">
+    <h2 id="question">Loading...</h2>
+    <div class="think-again" id="thinkMsg">Think Again, My Love 🥺💔</div>
+    <div id="buttons">
+      <button class="yes-btn" onclick="handleAnswer(true)">Yes</button>
+      <button class="no-btn" onclick="handleAnswer(false)">No</button>
+    </div>
+    <div class="final-msg" id="final"></div>
+  </div>
+
+  <!-- JS Logic -->
+  <script>
+    const questions = [
+      "1. Kya Varshu ji aap mere ho? 💙",
+      "2. Kya aap har kalesh ke baad sabse pehle hug dogi? 🤗",
+      "3. Kya aap future mein sirf meri hi wifey banogi? 👰💍",
+      "4. Kya aap roz at least ek Baar 'I love you' bologe? 💌",
+      "5. Final promise — Kya aap mere sath forever rahoge? ♾️💙"
+    ];
+
+    let current = 0;
+
+    const questionEl = document.getElementById("question");
+    const finalMsg = document.getElementById("final");
+    const thinkMsg = document.getElementById("thinkMsg");
+
+    function showQuestion() {
+      questionEl.innerText = questions[current];
+      thinkMsg.style.display = "none";
+    }
+
+    function calculateDays() {
+      const date1 = new Date("2024-10-27");
+      const date2 = new Date("2025-10-19");
+      const diffTime = Math.abs(date2 - date1);
+      return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    }
+
+    function handleAnswer(isYes) {
+      if (!isYes) {
+        thinkMsg.style.display = "block";
+        return;
+      }
+
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        const days = calculateDays();
+        questionEl.style.display = "none";
+        document.getElementById("buttons").style.display = "none";
+        thinkMsg.style.display = "none";
+        finalMsg.innerHTML = `💍 Contract Signed 💖<br>
+        Now you're officially mine forever, Varshu 🥹✨<br>
+         ❤️`;
+      }
+    }
+
+    showQuestion();
+  </script>
+
+</body>
+</html>
